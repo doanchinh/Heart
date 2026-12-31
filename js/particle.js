@@ -389,7 +389,7 @@ var ParticlePool = (function() {
 
   var cover = document.getElementById("heart-cover");
   var coverContext = cover.getContext("2d");
-  var photoImage = photo.querySelector("img");
+  var photoImage = photo.querySelector(".photo-layer");
   var reveal = 0;
   var innerHearts = [];
   var gridSize = 35;

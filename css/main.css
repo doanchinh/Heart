@@ -107,9 +107,32 @@ canvas {
   touch-action: manipulation;
 }
 
-.img img {
+.photo-layer {
+  position: absolute;
+  inset: 0;
   pointer-events: none;
   opacity: 0;
+}
+
+.photo-layer.zoomed-out::before {
+  content: "";
+  position: absolute;
+  inset: -6%;
+  background: var(--photo-source) center / cover;
+  filter: blur(12px);
+}
+
+.zoomed-out img {
+  --fade: linear-gradient(transparent, black 8%, black 92%, transparent);
+  --side-fade: linear-gradient(to right, transparent, black 13%, black 87%, transparent);
+  -webkit-mask-image: var(--fade), var(--side-fade);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--fade), var(--side-fade);
+  mask-composite: intersect;
+}
+
+.img img {
+  position: relative;
   display: block;
   width: 100%;
   height: 100%;

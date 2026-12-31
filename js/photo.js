@@ -6,7 +6,9 @@
   const zoom = document.getElementById("photo-zoom");
   const status = document.querySelector(".photo-tools small");
   const key = "heart-photo:" + image.getAttribute("src");
-  const defaults = { x: 0, y: 0, zoom: 1 };
+  const layer = image.parentElement;
+  layer.style.setProperty("--photo-source", 'url("' + image.src + '")');
+  const defaults = { x: 0.05, y: 0.035, zoom: Number(zoom.defaultValue) };
   let saved = defaults;
   let drag;
 
@@ -23,14 +25,16 @@
   function renderCrop() {
     if (!image.naturalWidth) return;
     const ratio = image.naturalWidth / image.naturalHeight;
-    crop.zoom = Math.max(1, Math.min(3, crop.zoom));
+    crop.zoom = Math.max(Number(zoom.min), Math.min(Number(zoom.max), crop.zoom));
+    layer.classList.toggle("zoomed-out", crop.zoom < 1);
     const width = Math.max(1, ratio) * crop.zoom;
     const height = Math.max(1, 1 / ratio) * crop.zoom;
-    // Keep the photo over the heart outline, including its rounded lobes.
-    const limitX = width / 2 - 0.49;
-    const limitY = height / 2 - 0.49;
+    // Allow panning over the blurred backdrop when zoomed out.
+    const margin = Math.max(0, 1 - crop.zoom);
+    const limitX = width / 2 - 0.49 + margin;
+    const limitY = height / 2 - 0.49 + margin;
     crop.x = Math.max(-limitX, Math.min(limitX, crop.x));
-    crop.y = Math.max(0.42 - height / 2, Math.min(limitY, crop.y));
+    crop.y = Math.max(0.42 - height / 2 - margin, Math.min(limitY, crop.y));
     image.style.width = width * 100 + "%";
     image.style.height = height * 100 + "%";
     image.style.transform = "translate(" + ((0.5 + crop.x) / width - 0.5) * 100 +
