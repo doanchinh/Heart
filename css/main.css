@@ -29,8 +29,8 @@ a.white-mode:hover, a.white-mode:link:hover, a.white-mode:visited:hover, a.white
   align-items: center;
   justify-content: center;
   gap: min(2vh, 18px);
-  --heart-size: min(94vw, 65vh, 500px);
-  --heart-size: min(94vw, 65svh, 500px);
+  --heart-size: min(98vw, 70vh, 550px);
+  --heart-size: min(98vw, 70svh, 550px);
   font-family: "Montserrat";
   text-align: center;
   width: 100%;
@@ -82,8 +82,8 @@ a.white-mode:hover, a.white-mode:link:hover, a.white-mode:visited:hover, a.white
 @media (orientation: landscape) and (max-height: 600px) {
   .title {
     flex-direction: row;
-    --heart-size: min(50vw, 94vh, 500px);
-    --heart-size: min(50vw, 94svh, 500px);
+    --heart-size: min(54vw, 98vh, 550px);
+    --heart-size: min(54vw, 98svh, 550px);
   }
   .title h1 { font-size: min(8vw, 15vh, 64px); }
   .title h3 {
@@ -108,11 +108,52 @@ canvas {
 }
 
 .img img {
+  pointer-events: none;
   opacity: 0;
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.img.editing {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.img.editing:active { cursor: grabbing; }
+.img.editing, .img.editing ~ #pinkboard { animation-play-state: paused; }
+
+.photo-tools {
+  position: fixed;
+  z-index: 10002;
+  bottom: max(8px, env(safe-area-inset-bottom));
+  right: 12px;
+  color: white;
+  text-align: center;
+  font: 14px system-ui, sans-serif;
+}
+
+.photo-tools button, #photo-controls {
+  border: 1px solid #ffb3db66;
+  border-radius: 18px;
+  background: #28162dec;
+  color: white;
+  padding: 9px 14px;
+  cursor: pointer;
+}
+
+#photo-controls { cursor: default; }
+#photo-controls label { display: block; margin-bottom: 6px; }
+#photo-zoom { vertical-align: middle; accent-color: #ff72b6; }
+#save-photo { background: #ac2269; }
+.photo-tools small { display: block; background: #28162d; }
+
+@media (orientation: landscape) and (max-height: 600px) {
+  .photo-tools { left: 8px; right: auto; }
+  #photo-controls, #photo-controls button { padding: 6px; }
+  #photo-zoom { width: 18vw; }
 }
 
 #heart-cover {

@@ -10,9 +10,7 @@
   </head>
 
   <body>
-    <!-- <audio autoplay="autopaly">
-      <source src="renxi.mp3" type="audio/mp3" />
-    </audio> -->
+    <audio id="player" autoplay preload="auto" hidden></audio>
     <!-- 星空html -->
     <!-- <div> -->
     <div class="container2">
@@ -35,13 +33,26 @@
           </clipPath>
         </svg>
         <div class="img" tabindex="0" aria-label="Chạm hoặc rê chuột để xem ảnh">
-          <img src="./image/IMG_3632.JPG" alt="JUNO_OKYO" />
+          <img src="./image/IMG_3632.JPG" alt="JUNO_OKYO" draggable="false" />
           <canvas id="heart-cover" width="420" height="420" aria-hidden="true"></canvas>
         </div>
         <canvas id="pinkboard" width="500" height="500" aria-hidden="true"></canvas>
       </div>
     </div>
 
+    <div class="photo-tools">
+      <button id="edit-photo" type="button">Căn ảnh</button>
+      <div id="photo-controls" hidden>
+        <label>Thu phóng <input id="photo-zoom" type="range" min="1" max="3" step="0.01" value="1"></label>
+        <button id="reset-photo" type="button">Đặt lại</button>
+        <button id="cancel-photo" type="button">Hủy</button>
+        <button id="save-photo" type="button">Lưu</button>
+      </div>
+      <small role="status"></small>
+    </div>
+    <script src="playlist/tracks.js"></script>
+    <script src="js/music.js"></script>
+    <script src="js/photo.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
     <script src="js/main.js"></script>
     <script src="js/particle.js"></script>

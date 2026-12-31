@@ -239,6 +239,7 @@ var ParticlePool = (function() {
   var lastHeartTime = -35;
 
   function createTrailHeart(event) {
+    if (photo.classList.contains("editing")) return;
     if (reducedMotion.matches || event.timeStamp - lastHeartTime < 35) return;
     lastHeartTime = event.timeStamp;
     var heart = document.createElement("span");
@@ -258,6 +259,7 @@ var ParticlePool = (function() {
   var touchMode = false;
   var touchRevealed = false;
   function queuePointer(event) {
+    if (photo.classList.contains("editing")) return;
     touchMode = event.pointerType === "touch";
     if (event.type === "pointerdown") {
       touchRevealed = touchMode && photo.contains(event.target) && !touchRevealed;
@@ -418,7 +420,9 @@ var ParticlePool = (function() {
     var hovered = touchMode ? touchRevealed : photo.matches(":hover, :focus-visible");
     deltaTime = Math.min(deltaTime, 0.1);
     // Reverse from the current progress, even midway through a transition.
-    if (reducedMotion.matches) {
+    if (photo.classList.contains("editing")) {
+      reveal = 1;
+    } else if (reducedMotion.matches) {
       reveal = hovered ? 1 : 0;
     } else {
       reveal = hovered ? Math.min(1, reveal + deltaTime / 1.2)
