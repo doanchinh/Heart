@@ -40,7 +40,7 @@ class Particle1 {
           })
         );
       }.bind(this),
-      this.random * 20
+      Math.max(12, this.random * 20)
     );
 
     setTimeout(
@@ -97,8 +97,8 @@ class microParticle {
     this.x = options.x;
     this.y = options.y;
     this.s = 2 + Math.random() * 3;
-    this.w = $(window).width();
-    this.h = $(window).height();
+    this.w = window.innerWidth;
+    this.h = window.innerHeight;
     this.radius = 1 + this.random * 0.5;
     this.color = "#4EFCFE"; //this.random > .5 ? "#a9722c" : "#FFFED7"
   }
@@ -141,8 +141,8 @@ setInterval(
   random_life
 );
 
-function clear() {
-  let grd = canvas.createRadialGradient(
+function createBackgroundGradient() {
+  const grd = canvas.createRadialGradient(
     tela.width / 2,
     tela.height / 2,
     0,
@@ -152,9 +152,15 @@ function clear() {
   );
   grd.addColorStop(0, "rgba(20,20,20,1)");
   grd.addColorStop(1, "rgba(0,0,0,0)");
+  return grd;
+}
+
+const backgroundGradient = createBackgroundGradient();
+
+function clear() {
   // Fill with gradient
   canvas.globalAlpha = 0.16;
-  canvas.fillStyle = grd;
+  canvas.fillStyle = backgroundGradient;
   canvas.fillRect(0, 0, tela.width, tela.height);
 }
 
@@ -172,7 +178,7 @@ function update() {
   microparticles = microparticles.filter(function(mp) {
     return mp.move();
   });
-  requestAnimationFrame(update.bind(this));
+  requestAnimationFrame(update);
 }
 
 function createCanvas(properties) {

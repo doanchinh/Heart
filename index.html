@@ -2,6 +2,7 @@
 <html>
   <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;600&display=swap" rel="stylesheet">
@@ -22,11 +23,23 @@
     <!-- </div> -->
     <div class="title">
       <!-- EDIT HERE -->
-      <h3 class="STARDUST1">2022</h3>
-      <h1 class="STARDUST2">MT &amp; BN</h1>
+      <div class="message">
+      <h3 class="STARDUST1">2026</h3>
+      <h1 class="STARDUST2">DC &amp; NY</h1>
       <h3 class="STARDUST3">L O V E <strong>❤</strong> Y O U</h3>
-      <img class="img" src="EDIT_ME.png" alt="JUNO_OKYO" />
-      <canvas id="pinkboard"></canvas>
+      </div>
+      <div class="heart-stage">
+        <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+          <clipPath id="heart-shape" clipPathUnits="objectBoundingBox">
+            <path transform="scale(0.00238095238)" d="M210 38 A122 122 0 0 1 382 210 L210 382 L38 210 A122 122 0 0 1 210 38Z"/>
+          </clipPath>
+        </svg>
+        <div class="img" tabindex="0" aria-label="Chạm hoặc rê chuột để xem ảnh">
+          <img src="./image/IMG_3632.JPG" alt="JUNO_OKYO" />
+          <canvas id="heart-cover" width="420" height="420" aria-hidden="true"></canvas>
+        </div>
+        <canvas id="pinkboard" width="500" height="500" aria-hidden="true"></canvas>
+      </div>
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
